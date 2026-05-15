@@ -1,0 +1,51 @@
+apiVersion: asset.sap/v1
+kind: Asset
+
+metadata:
+  name: order-to-cash-foundation-data-product
+  version: 1.0.0
+  description: "Real-time Order-to-Cash data foundation combining Sales Orders and Billing Documents for revenue protection, DSO reduction, and overdue invoice identification."
+
+type: data-product
+
+sourceRoot: "."
+
+requires:
+  - name: SalesOrder
+    ordId: sap.s4com:dataProduct:SalesOrder:v1
+    mandatory: true
+  - name: BillingDocument
+    ordId: sap.s4com:dataProduct:BillingDocument:v1
+    mandatory: true
+
+provides:
+  data:
+    format: interop
+    schema: OrderToCashFoundation.dpd
+    entities:
+      - OrderToCashFoundationCube
+
+production:
+  definitionFile: OrderToCashFoundation.dpd
+
+dataProduct:
+  format: interop
+  versioning: semantic
+  changelog: enabled
+  validation: strict
+  sampleData: enabled
+  monitoring: advanced
+
+governance:
+  classification: internal
+  retention: "5 years"
+  gdprRelevant: true
+  owner: finance-operations
+  compliance:
+    - SOX
+    - GDPR
+  auditLogging: enabled
+
+quality:
+  validation: enabled
+  monitoring: enabled

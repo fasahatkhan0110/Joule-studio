@@ -1,0 +1,11 @@
+apiVersion: solution.sap/v1
+kind: Solution
+
+metadata:
+  name: order-to-cash-data-foundation-c629a
+  version: 1.0.0
+  description: "Real-time Order-to-Cash data foundation combining Sales Orders and Billing Documents. Enables Finance Operations to identify overdue invoices by customer segment, reduce DSO, and improve cash flow through data-driven follow-ups."
+
+assets:
+  - ref: ./assets/order-to-cash-foundation-data-product/asset.yaml
+  - ref: ./assets/overdue-invoice-agent/asset.yaml
